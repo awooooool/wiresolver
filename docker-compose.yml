@@ -16,7 +16,7 @@ services:
       - powerdns
     environment:
       - FTLCONF_dns_upstreams=powerdns
-      - FTLCONF_webserver_api_password=''
+      - FTLCONF_webserver_api_password=
     env_file: .env
     volumes:
       - ./etc/pihole:/etc/pihole

@@ -3,3 +3,5 @@ etc/dnsmasq.d
 etc/wireguard
 
 .env
+
+.vscode

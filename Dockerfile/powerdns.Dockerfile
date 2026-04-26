@@ -1,4 +1,4 @@
-FROM powerdns/pdns-recursor-52
+FROM powerdns/pdns-recursor-55
 
 USER root
 

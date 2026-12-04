@@ -59,6 +59,25 @@ services:
       net.ipv4.ip_forward: 1
     ports:
       - 51820:51820/udp
+  netbird-client:
+    container_name: netbird-client
+    hostname: tunnel-sg
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_RESOURCE
+    devices:
+      # Required when using userspace mode or when kernel module is not available
+      - /dev/net/tun
+    env_file: .env
+    volumes:
+      - netbird-client:/var/lib/netbird
+    image: netbirdio/netbird:latest
+    networks:
+      wiresolver:
+
+volumes:
+  netbird-client:
 
 networks:
   wiresolver:

@@ -24,7 +24,7 @@ services:
     depends_on:
       - dns
     environment:
-      - FTLCONF_dns_upstreams=powerdns
+      - FTLCONF_dns_upstreams=dns
       - FTLCONF_webserver_api_password=
     env_file: .env
     volumes:
@@ -35,7 +35,7 @@ services:
     networks:
       wiresolver:
         ipv4_address: 10.2.0.100
-        
+
   netbird-client:
     container_name: netbird-client
     hostname: tunnel-sg

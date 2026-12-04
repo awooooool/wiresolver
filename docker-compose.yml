@@ -1,10 +1,19 @@
 services:
-  powerdns:
-    image: awooooool/pdns-recursor-52
-    build:
-      context: .
-      dockerfile: Dockerfile/powerdns.Dockerfile
+  dns:
+    image: technitium/dns-server
     restart: unless-stopped
+    environment:
+      - DNS_SERVER_RECURSION=Allow
+    volumes:
+      - ./etc/dns:/etc/dns
+      - ./log/dns:/var/log/technitium/dns
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:5380/api/dnsClient/healthCheck | grep '\"status\":\"ok\"'"]
+      #test: ["CMD", "dig", "+short", "+norecurse", "+retry=0", "@127.0.0.1", "localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
     networks:
       wiresolver:
         ipv4_address: 10.2.0.200
@@ -13,7 +22,7 @@ services:
     image: pihole/pihole
     restart: unless-stopped
     depends_on:
-      - powerdns
+      - dns
     environment:
       - FTLCONF_dns_upstreams=powerdns
       - FTLCONF_webserver_api_password=

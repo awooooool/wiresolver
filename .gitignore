@@ -1,6 +1,9 @@
 etc/pihole
 etc/dnsmasq.d
 etc/wireguard
+etc/dns
+
+log
 
 .env
 

@@ -35,30 +35,7 @@ services:
     networks:
       wiresolver:
         ipv4_address: 10.2.0.100
-
-  wireguard:
-    image: linuxserver/wireguard
-    restart: unless-stopped
-    volumes:
-      - ./etc/wireguard:/config
-    environment:
-      - PEERDNS=10.2.0.100
-      - PUID=1000
-      - PGID=1000
-    env_file: .env
-    depends_on:
-      - pihole
-    cap_add:
-      - NET_ADMIN
-      - SYS_MODULE
-    networks:
-      wiresolver:
-        ipv4_address: 10.2.0.3
-    sysctls:
-      net.ipv4.conf.all.src_valid_mark: 1
-      net.ipv4.ip_forward: 1
-    ports:
-      - 51820:51820/udp
+        
   netbird-client:
     container_name: netbird-client
     hostname: tunnel-sg
